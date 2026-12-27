@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Runs and minimal dimension in one-dependent binary processes},pdfauthor={Zhouding Liu}}
+\title[Runs and minimal dimension]{Runs and minimal dimension in one-dependent binary processes}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10, 60G07. Secondary 05C35, 15A03, 37A50}
+\keywords{Binary process, one-dependence, runs, two-block factor,
+minimal dimension, zero-cylinder, directed walk}
+\begin{document}
+\begin{abstract}
+For each fixed $N\ge2$ we prove that the density of a binary
+two-block factor is at most $(N-1)/(2N)$ plus a constant times
+the probability of $N$ consecutive ones. The order in the run
+probability is sharp. For every $N\ge3$ we construct a stationary
+one-dependent process exceeding this threshold by order $1/N$
+in which $N$ consecutive ones are impossible. Its shortest
+forbidden word has length $N$ and its minimal representation
+dimension is $N$. Independent noise gives full support while
+preserving the dimension and the separation from two-block
+factors. These constructions answer the four dimension questions
+of de Valk.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+
+Write $[w]$ for the probability of a word in a stationary
+binary process, and put $a=[1]$ and $p_j=[1^j]$, with $p_0=1$.
+One-dependence means that the past through time $i$ and
+the future from time $i+2$ are independent. A two-block
+factor has the form $f(Y_i,Y_{i+1})$ with iid inputs and
+is one-dependent. The minimal dimension of a one-dependent
+process is the smallest dimension of a Hilbert space on which
+its word probabilities can be represented by products of
+letter operators in the sense of de Valk \cite{HSR}.
+
+De Valk \cite[Questions 16--19, p.~22]{V} asked which dimensions
+can occur on each side of the two-block distinction, both
+when all words have positive probability and when the shortest
+word of probability zero has length equal to the dimension.
+He proved that in dimensions one and two all one-dependent
+processes are two-block factors. We obtain the following table.
+\begin{theorem}\label{thm:table}
+For either column the dimensions in the table are exactly the
+ones that can be realized, even on a binary alphabet.
+\[
+\begin{array}{c|cc}
+ & \text{full support}& \text{shortest forbidden length }N\\ \hline
+ \text{two-block factor}&N\ge1&N\ge1\\
+ \text{outside the two-block class}&N\ge3&N\ge3
+\end{array}
+\]
+In the second row with a forbidden word we may take $p_N=0$ and
+\begin{equation}\label{eq:gap}
+ a=\frac12-\frac{7}{2(25k+7r)},\qquad N=3k+r,\quad 0\le r<3 .
+\end{equation}
+In both columns the second row can be separated from all
+two-block factors by an open condition on $(a,p_N)$.
+\end{theorem}
+
+The separation uses a bound for directed walks with no
+restriction on the input distribution.
+\begin{theorem}\label{thm:walk}
+For each $N\ge2$ there is a finite $C_N$ such that every
+binary two-block factor satisfies
+\[
+              a\le \alpha_N+C_Np_N,\qquad
+                       \alpha_N=\frac{N-1}{2N}.
+\]
+Equality at $p_N=0$ requires strict descent on $N$ equally
+likely ordered classes, up to null sets. The error term cannot
+be replaced by $o(p_N)$ as $p_N\downarrow0$.
+\end{theorem}
+
+\section{A bound for walks}
+
+Let $\mu$ be the input law and allow any measurable kernel
+$0\le f\le1$. Treat $f$ as the density of directed edges
+from the first vertex to the second. Set
+\[
+  T g(x)=\int f(x,y)g(y)\,\mu(\dd y),\qquad
+  F_j=T^j\ind,\quad G_j=(T^*)^j\ind .
+\]
+Here $\ind$ is the constant one and the adjoint uses the
+reversed kernel. Both sequences decrease pointwise. For
+$P=\int F_N\,\dd\mu$ we have
+\begin{equation}\label{eq:cut}
+ P=\int G_j F_{N-j}\,\dd\mu
+   =\iint G_i(x)f(x,y)F_{N-1-i}(y)\,\mu(\dd x)\mu(\dd y)
+\end{equation}
+for $0\le j\le N$ and $0\le i<N$. For indicator kernels
+$P=p_N$ and $a=\int F_1\,\dd\mu$.
+
+If $P=0$, group vertices by the largest $j<N$ with $F_j>0$.
+Almost every edge of positive weight goes strictly down in
+level. With level masses $d_j$ the total weight is at most
+$(1-\sum d_j^2)/2\le\alpha_N$. Equality forces equal levels
+and weight one on every downward rectangle.
+
+\subsection{Approximate levels}
+
+Suppose the linear estimate fails for fixed $N$. There would
+be a sequence with $a>\alpha_N$, $P>0$ and
+$(a-\alpha_N)/P\to\infty$, so $P\to0$. All limits in this
+proof refer to that sequence. First we record the structure
+up to an error tending to zero. Put $\eps=P^{1/(2N)}$ and let
+\[
+ E_0=\Omega,\qquad E_{j+1}=\{T\ind_{E_j}>\eps\},\qquad
+                 D_j=E_j\setminus E_{j+1}\quad(0\le j<N).
+\]
+The sets $E_j$ decrease by monotonicity of $T$ and $F_j\ge
+\eps^j$ on $E_j$ by induction. Thus $\mu(E_N)\le\sqrt P$.
+Edges from $D_j$ into $E_j$ have total weight at most
+$\eps\mu(D_j)$. Edges out of $E_N$ have weight at most
+$\sqrt P$. It follows that
+\[
+  \alpha_N<a\le\sum_{i>j}\mu(D_i)\mu(D_j)+o(1)\le\alpha_N+o(1).
+\]
+Therefore each $D_i$ has mass $1/N+o(1)$ and the integral of
+$1-f$ over the union of the downward rectangles tends to zero.
+
+Fix $c=1/(4N)$ and write $\tau=c^N$. There are subsets
+$H_i\subset D_i$ with $\mu(H_i)=1/N+o(1)$ on which
+\begin{equation}\label{eq:typical}
+            F_i\ge c^i,\qquad G_{N-1-i}\ge c^{N-1-i}.
+\end{equation}
+Indeed discard vertices whose outgoing deficit to the next
+lower level or incoming deficit from the next higher one
+exceeds $c$, ignoring a missing neighbor at either end.
+The mass discarded tends to zero by the integral estimate.
+The edge mass in either required direction to the retained
+neighboring set is at least $c$ for all large indices.
+Iteration gives \eqref{eq:typical}.
+
+\subsection{From a vanishing error to a linear error}
+
+At every vertex $x$ let $r(x)$ be the largest $j\le N$ with
+$F_j(x)\ge\tau$, and define $l(x)$ using $G_j$ instead.
+Call the sets where $r+l$ is greater than, equal to, or
+less than $N-1$ respectively $U,V,W$, of masses $u,v,w$.
+By \eqref{eq:cut} and a union bound,
+\[
+                    u\le (N+1)P/\tau^2.
+\]
+By \eqref{eq:typical}, $w=o(1)$. On $V$ an edge from $x$
+to $y$ with $r(y)\ge r(x)$ has both
+$G_{N-1-r(x)}(x)\ge\tau$ and $F_{r(x)}(y)\ge\tau$.
+Using the second identity of \eqref{eq:cut} for each possible
+$r(x)$ shows that the total weight of such edges is at most
+$NP/\tau^2$. The other edges in $V$ go down in level and
+have weight at most $\alpha_N v^2$.
+
+It remains to account for edges incident to $W$. For $x\in W$
+we have $r=r(x)\le N-2$. The union of $H_i$ for $i\ge r$
+has $F_r\ge c^r$ by \eqref{eq:typical} and monotonicity.
+Since $F_{r+1}(x)<\tau$, the outgoing mass from $x$ into
+this union is at most $\tau/c^r\le c$. The rest is at most
+$r/N+o(1)$ uniformly in $x$. Reversing edges gives the
+incoming bound $l(x)/N+c+o(1)$. Their sum is at most
+\[
+           (N-2)/N+2c+o(1)\le 2\alpha_N-1/(3N)
+\]
+for all sufficiently large indices. Counting edges incident
+to $U$ by $2u$ and using $v\le1-w$ now gives
+\[
+ a\le\alpha_N(1-w)^2+(2\alpha_N-1/(3N))w
+                      +2u+NP/\tau^2\le\alpha_N+O_N(P),
+\]
+a contradiction. This proves the linear bound.
+
+To see its order is sharp, use strict descent on $N$ labels
+of equal mass, then split one label into two consecutive
+labels of masses $1/N-h$ and $h$. The increase in $a$ is
+$h(1/N-h)$, and $p_N=h(1/N-h)N^{-(N-1)}$ since every
+label must appear in decreasing order. In particular $C_N$
+must be at least $N^{N-1}$.
+
+\section{Joining ordered classes}
+
+We use a binary one-dependent law with
+\begin{equation}\label{eq:seed}
+                  p_1=9/25,\qquad p_2=9/125,\qquad p_3=0.
+\end{equation}
+This pair belongs to the region of Aaronson, Gilat, Keane and
+de Valk \cite{AGKV}. Here is a short direct verification.
+Put $v=(1,9/25,9/125)^\top$, $e=(1,0,0)$,
+$B(t,x,y)=(x,y,0)$ and $A=ve-B$. Use $B$ for a one and
+$A$ for a zero in the formula $[w]=eM_wv$ for the ordered
+product $M_w$. In the section $t=1$ take the cone over
+the polygon with vertices
+\[
+ (0,0),\quad(2/5,0),\quad(3/5,3/25),\quad
+ (3/5,9/50),\quad(9/20,9/50).
+\]
+The normalized images under $A$ are, in order,
+\[
+ (9/25,9/125),\quad(3/5,3/25),\quad(3/5,9/50),\quad
+ (9/20,9/50),\quad(18/55,36/275).
+\]
+The first and last lie on segments from the origin to the
+third and fifth vertices. Under $B$ the first vertex goes
+to zero, and every other image normalizes to $(y/x,0)$
+with $0\le y/x\le2/5$. Thus the cone contains $v$ and
+is invariant. The identities $A+B=ve$ and $ev=1$ give
+consistency and independence across a missing letter.
+The extension theorem gives the law, with \eqref{eq:seed}
+by multiplication. Every word avoiding $111$ is positive.
+Indeed $A$ returns both last coordinates to strictly
+positive values for any nonzero cone vector, after which
+up to two consecutive applications of $B$ remain nonzero.
+
+Take iid ordered labels with masses $q_i$. For each label
+take a separate stationary one-dependent binary process,
+all these processes and the labels being independent.
+At a change of label output the indicator of a strict descent.
+At a tie of label $i$ use the current bit of process $i$.
+The result is stationary and one-dependent, since the two
+sides of a missing letter use disjoint sets of labels and
+independent restrictions of the component processes.
+
+Use $k$ copies of \eqref{eq:seed} and $r$ constant zero
+processes, where $N=3k+r$ as in \eqref{eq:gap}. Give the
+former mass $25/(25k+7r)$ each and the latter mass
+$7/(25k+7r)$ each. If $a_i$ is the mean in component $i$,
+\[
+             1-2a=\sum_i q_i^2(1-2a_i)=7/(25k+7r).
+\]
+Thus $a-\alpha_N=2k/(N(25k+7r))>0$. In a run of ones the
+labels are nonincreasing. Each seed can supply at most three
+successive vertices and a constant component at most one,
+so $p_N=0$. Conversely any word on at most $N$ vertices is
+possible. Start at the highest label, stay for every zero,
+and descend on a one only when the current supply of
+consecutive ones at that label is exhausted. Reset the
+count of consecutive ones at a zero. To leave a seed this
+way costs at least three edges, to leave a constant label
+at least one. Fewer than $N$ edges cannot exhaust all the
+labels. All tie words used have positive probability.
+This proves the shortest forbidden length and separation
+by Theorem~\ref{thm:walk}.
+
+\section{Dimension and noise}
+
+The rank of the matrix $([uv])_{u,v}$ indexed by all finite
+words equals the minimal dimension when finite. Indeed the
+matrix factors through any representation. Conversely on
+the span of its columns prepend each letter to the column
+index. This is well-defined since it amounts to selecting
+rows. The sum of the two maps equals $ve$, with $v$ the
+empty column and $e$ evaluation at the empty word, by
+one-dependence. Choose the inner product so that $v$ is
+unit and orthogonal to $\ker e$.
+
+If $p_N=0$ but $p_{N-1}>0$, the rank is $N$. For the lower
+bound the submatrix $(p_{i+j})_{0\le i,j<N}$ is triangular
+after reversing the columns, with nonzero diagonal.
+For the upper bound the operator $B$ for one satisfies
+$B^N=0$ since every extension of $1^N$ has probability zero.
+As the other map is $ve-B$, all columns are in the span
+of $v,Bv,\ldots,B^{N-1}v$.
+
+Replace each bit independently with probability $h$ by a
+fresh fair bit, where $0<h<1$. The two new letter operators
+are $(1-h)A+hve/2$ and $(1-h)B+hve/2$. They are invertible
+linear combinations of the old pair, so the old and new
+word matrices have the same rank. Indeed in either direction
+each row and each column is a finite linear combination of
+those for words of the same length, with the other index
+transformed likewise. All word probabilities become strictly
+positive. The strict violation of Theorem~\ref{thm:walk}
+persists for small $h$ by continuity.
+
+Finally for the two-block row of the table take strict descent
+on $N$ equally likely labels. Its shortest forbidden word is
+$1^N$, since any shorter word can be read by descending at
+ones and staying at zeros. The same noise preserves the
+two-block representation by using an independent extra
+random variable at the left input of each edge. This works
+also for $N=1$ and completes Theorem~\ref{thm:table}.
+
+\begin{thebibliography}{9}
+\bibitem{AGKV}
+J. Aaronson, D. Gilat, M. Keane and V. de Valk (1989).
+\href{https://doi.org/10.1214/aop/1176991499}{An algebraic construction
+of a class of one-dependent processes}.
+\emph{Ann. Probab.} \textbf{17}, 128--143.
+\bibitem{HSR}
+V. de Valk (1993).
+\href{https://doi.org/10.1214/aop/1176989130}{Hilbert space
+representations of $m$-dependent processes}.
+\emph{Ann. Probab.} \textbf{21}, 1550--1570.
+\bibitem{V}
+V. de Valk (1994).
+\href{https://ir.cwi.nl/pub/13206/13206D.pdf}{One-dependent
+processes: two-block-factors and non-two-block-factors}.
+CWI Tracts, Amsterdam.
+\end{thebibliography}
+\end{document}
