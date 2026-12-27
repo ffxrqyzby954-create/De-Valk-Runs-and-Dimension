@@ -4,7 +4,7 @@
 
 [Paper](Runs_and_Dimension.pdf) · [LaTeX source](Runs_and_Dimension.tex) · [Exact checks](check_dimension.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## The dimension problem
 
